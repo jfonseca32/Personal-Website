@@ -25,8 +25,15 @@ export default function Infograph() {
       </section>
 
       {/* Resume button pinned to bottom */}
-      <div className="mt-auto pt-8">
-        <Button text="View Resume" xlink="/JPF-RESUME-SEP26.pdf" />
+      <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-8">
+        <Button
+          text="Mechanical Engineering Resume"
+          xlink="/JPF-ME-RESUME-DEC26.pdf"
+        />
+        <Button
+          text="Computer Science Resume"
+          xlink="/JPF-CS-RESUME-DEC26.pdf"
+        />
       </div>
     </div>
   );
