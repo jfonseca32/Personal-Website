@@ -11,10 +11,40 @@ export default function ProjectsPage() {
       </h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <ProjectCard
+          title="EV Chassis Optimization with Physics-Informed Machine Learning"
+          description="Combined analytical bending with a learned torsion model trained on 20,000 simulations across 10,000 ladder-frame designs. The hybrid found a solver-verified chassis 21.6x faster than direct finite element optimization, with only a 1.76% mass penalty."
+          image="projects/EV-Chassis/cover.webp"
+          tags={["Structural Optimization", "Finite Element Analysis", "Machine Learning", "PyNite", "Python"]}
+          xlink="/EV-Chassis-Project-Report.pdf"
+        />
+        <ProjectCard
+          title="Capstone Best Overall Project: HydroVax"
+          description="Developed a benchtop system that mixes hydrogel vaccine components and uses optical sensing to track gelation. Provisional Patent filed. Won Best Project at Georgia Tech's Fall 2026 Capstone Design Expo."
+          image="projects/HydroVax/cover.webp"
+          tags={["Mechanical Design", "Optical Sensing", "Embedded Systems", "Prototyping", "Mechanical Engineering", "CAD"]}
+          xlink="/HydroVax-Poster-and-Fabrication-Package.pdf"
+        />
+        <ProjectCard
           title="Robotic Backpack to Follow Me to Class"
-          description="Currently designing and prototyping a 'robot backpack' that follows user using YOLO-based person tracking and obstacle avoidance on a Raspberry Pi."
-          image="projects/RoboBackpack/cover.png"
-          tags={["Startup Idea", "DFMA", "3D Modeling", "Hardware", "Software", "Machine Learning"]}
+          description={
+            <>
+              Built TrailMate, a person-following robot designed to carry 20+ kg.
+              A Raspberry Pi uses LiDAR SLAM and UWB tracking to plan paths
+              around obstacles, while an STM32 handles steering, motor control,
+              and watchdog stops. See my contributor profile on the{" "}
+              <a
+                className="relative z-10 font-medium text-slate-200 hover:text-yellow-500 focus-visible:text-yellow-700"
+                rel="noopener noreferrer"
+                target="_blank"
+                href="https://hub.xerj.org/contributors/jfonseca32"
+              >
+                XERJ Corpus Hub
+              </a>
+              .
+            </>
+          }
+          image="projects/RoboBackpack/cover.webp"
+          tags={["Startup", "DFMA", "3D Modeling", "Hardware", "Software", "Machine Learning", "Embedded Systems"]}
           xlink="https://github.com/jfonseca32/RoboPack/"
         />
         <ProjectCard

@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { getImageUrl } from "../utils/utils";
 import { useNavigate } from "react-router-dom";
 
 interface ProjectCardData {
   title: string;
-  description?: string;
+  description?: ReactNode;
   tags?: string[];
   image?: string;
   xlink?: string;
@@ -19,25 +19,16 @@ export default function ProjectCard(props: ProjectCardData) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const navigate = useNavigate();
 
-  const isInternal = !!props.xlink && props.xlink.startsWith("/");
+  const isInternal =
+    props.xlink?.startsWith("/") && !props.xlink.endsWith(".pdf");
 
   return (
-    <motion.a
-      href={props.xlink}
-      // Only apply these for external links
-      target={!isInternal ? "_blank" : undefined}
-      rel={!isInternal ? "noopener noreferrer" : undefined}
-      onClick={(e) => {
-        if (isInternal && props.xlink) {
-          e.preventDefault();      // prevent full page reload
-          navigate(props.xlink);   // SPA navigation
-        }
-      }}
+    <motion.article
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       viewport={{ once: false, amount: 0.1 }}
-      className="flex max-w-full flex-col rounded-lg border border-white/10 bg-white/5 shadow-md backdrop-blur transition hover:bg-white/10 hover:shadow-lg hover:ring-1 hover:ring-white/10"
+      className="relative flex max-w-full flex-col rounded-lg border border-white/10 bg-white/5 shadow-md backdrop-blur transition hover:bg-white/10 hover:shadow-lg hover:ring-1 hover:ring-white/10"
     >
       {props.image && (
         <div className="h-48 w-full overflow-hidden rounded-t-lg bg-white/5">
@@ -55,7 +46,20 @@ export default function ProjectCard(props: ProjectCardData) {
 
       <div className="flex flex-grow flex-col p-5">
         <h5 className="text-xl font-bold tracking-tight text-white">
-          {props.title}
+          <a
+            href={props.xlink}
+            target={isInternal ? undefined : "_blank"}
+            rel={isInternal ? undefined : "noopener noreferrer"}
+            onClick={(event) => {
+              if (isInternal && props.xlink) {
+                event.preventDefault();
+                navigate(props.xlink);
+              }
+            }}
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-slate-300"
+          >
+            {props.title}
+          </a>
         </h5>
 
         {props.description && (
@@ -72,7 +76,7 @@ export default function ProjectCard(props: ProjectCardData) {
           </div>
         )}
       </div>
-    </motion.a>
+    </motion.article>
   );
 }
 
